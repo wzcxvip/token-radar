@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span class="brand-name">TOKEN RADAR</span></div>
+    <div class="top-meta"><span id="meta-date">Snapshot —</span><span>DefiLlama protocol index</span><span id="meta-model">radar-2 model</span></div>
+  </header>
+
+  <section class="lede">
+    <div>
+      <h1 id="headline">Pre-token protocols, ranked by what a launch would be worth</h1>
+      <p id="lede-text">The watchlist is the floor: every protocol above the snapshot's TVL floor with no token on record. The early radar adds the pre-token protocols below that floor. Implied value is this radar's model, not a promise and never a price.</p>
+    </div>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <section class="spotlight" id="spotlight" aria-label="Top three protocols"></section>
+
+  <div class="controls">
+    <div class="field"><label for="q">Search</label><input type="search" id="q" placeholder="Search name, category or chain" aria-label="Search the board"></div>
+    <div class="field"><label for="category">Category</label><select id="category" aria-label="Filter by category"><option value="all">All categories</option></select></div>
+    <div class="field"><span class="sub">Token status</span><div class="tabs"><button type="button" id="tab-pre" aria-pressed="true">Pre-token</button><button type="button" id="tab-live" aria-pressed="false">Live token</button></div></div>
+    <label class="check"><input type="checkbox" id="watchlist-only"> Watchlist only</label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <main id="board" tabindex="-1" aria-busy="true"></main>
+
+  <section class="panel model" id="model-panel">
+    <h2>How implied value is computed</h2>
+    <p class="sub">One function scores every protocol, from the snapshot's own figures. No protocol name is special-cased and no row is hand-picked.</p>
+    <div class="formula" id="formula"></div>
+    <p class="sub">TVL and seven-day growth come from the snapshot. Age is the time since the protocol was first listed, the best record of how long it has run with no token; an unlisted age counts as 365 days. Chain count is reach: a protocol on more chains earns a small breadth bonus, capped at ten chains. The early radar is every pre-token protocol below the watchlist floor, by TVL; the live-token protocols are set aside with their market caps shown.</p>
+    <h3>Try the model yourself</h3>
+    <p class="sub">Move a slider and the board re-ranks on the same figures. Reset brings back the radar-2 constants.</p>
+    <div class="sandbox" id="sandbox">
+      <div class="slider"><label for="s-base">TVL multiple <b id="v-base"></b></label><input type="range" id="s-base" min="0.1" max="0.6" step="0.05" value="0.3"></div>
+      <div class="slider"><label for="s-growth">Growth weight <b id="v-growth"></b></label><input type="range" id="s-growth" min="0" max="1" step="0.1" value="0.6"></div>
+      <div class="slider"><label for="s-chain">Chain bonus per chain <b id="v-chain"></b></label><input type="range" id="s-chain" min="0" max="0.05" step="0.01" value="0.02"></div>
+      <button type="button" class="button" id="sandbox-reset">Reset to radar-2</button>
+      <span class="sub" id="sandbox-note"></span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="sub">A protocol on this board records no token in DefiLlama's snapshot; that is the record, not proof it has none. Implied value is the entry's own claim about what a token would be worth if the protocol's record stayed as it is. It does not predict whether or when a token is issued. Do your own checks before farming anything, and never pay anyone to claim an airdrop.</p>
+  </footer>
+</div>
+
+<dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
